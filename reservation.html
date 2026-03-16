@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Réserver — FC KOORAWAVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      function toggleMenu() {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      }
+    </script>
+  </head>
+  <body class="bg-[#f5f5f5] font-sans text-gray-800">
+    <nav class="bg-[#27AE60] p-5 shadow-md sticky top-0 z-50">
+      <div
+        class="max-w-6xl mx-auto flex justify-between items-center text-white"
+      >
+        <h1 class="text-2xl font-bold italic tracking-wider">TICKETMATCH</h1>
+        <div class="hidden md:flex space-x-8 font-semibold">
+          <a href="index.html" class="hover:text-green-200 transition"
+            >Accueil</a
+          >
+          <a href="reservation.html" class="hover:text-green-200 transition"
+            >Réserver</a
+          >
+        </div>
+        <div
+          class="bg-white text-[#27AE60] px-4 py-1 rounded-full font-bold shadow-inner"
+        >
+          Réservations: <span id="booking-total-counter">0</span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto my-10 px-4">
+      <section class="mb-12">
+        <h2
+          class="text-2xl font-black text-gray-900 mb-6 uppercase flex items-center"
+        >
+          <span class="w-2 h-8 bg-[#E74C3C] mr-3"></span>Billetterie Matchs
+        </h2>
+        <div id="next-match-list" class="space-y-4"></div>
+      </section>
+
+      <div
+        id="booking-form"
+        class="bg-white rounded-xl shadow-2xl p-8 border-t-8 border-[#27AE60]"
+      >
+        <h2 class="text-2xl font-bold text-[#27AE60] mb-8">
+          Formulaire de Réservation
+        </h2>
+
+        <form class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block font-bold text-sm mb-1">Nom Complet *</label>
+              <input
+                type="text"
+                id="fullname"
+                required
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block font-bold text-sm mb-1">Email *</label>
+              <input
+                type="email"
+                id="email"
+                required
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block font-bold text-sm mb-1">Téléphone</label>
+              <input
+                type="tel"
+                id="phone"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label class="block font-bold text-sm mb-1">Match *</label>
+              <select
+                id="match-select"
+                required
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none"
+              >
+                <option value="">Sélectionnez un match...</option>
+                <option value="raja">
+                  FC KOORAWAVE vs Raja Club — 15/03/2025
+                </option>
+                <option value="wydad">
+                  FC KOORAWAVE vs Wydad AC — 22/03/2025
+                </option>
+                <option value="asfar">
+                  FC KOORAWAVE vs AS FAR — 05/04/2025
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-sm mb-2"
+              >Catégorie de place *</label
+            >
+            <div class="flex space-x-6">
+              <label class="flex items-center"
+                ><input
+                  type="radio"
+                  name="category"
+                  value="tribune"
+                  checked
+                  class="w-4 h-4 text-green-600"
+                />
+                <span class="ml-2">Tribune</span></label
+              >
+              <label class="flex items-center"
+                ><input
+                  type="radio"
+                  name="category"
+                  value="virage"
+                  class="w-4 h-4 text-green-600"
+                />
+                <span class="ml-2">Virage</span></label
+              >
+              <label class="flex items-center"
+                ><input
+                  type="radio"
+                  name="category"
+                  value="pelouse"
+                  class="w-4 h-4 text-green-600"
+                />
+                <span class="ml-2">Pelouse</span></label
+              >
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-sm mb-1"
+              >Nombre de tickets (1-10) *</label
+            >
+            <input
+              type="number"
+              id="tickets"
+              min="1"
+              max="10"
+              value="1"
+              required
+              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block font-bold text-sm mb-1">Commentaire</label>
+            <textarea
+              id="comments"
+              rows="3"
+              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center">
+            <input
+              type="checkbox"
+              id="terms"
+              required
+              class="w-4 h-4 text-green-600 rounded"
+            />
+            <label for="terms" class="ml-2 text-sm text-gray-600"
+              >J'accepte les conditions générales</label
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-[#27AE60] hover:bg-[#1E8449] text-white font-black py-4 rounded-lg transition shadow-lg transform active:scale-95"
+          >
+            RÉSERVER MON TICKET
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 py-10 text-center">
+      <p>&copy; 2025 FC KOORAWAVE — Tous droits réservés</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
